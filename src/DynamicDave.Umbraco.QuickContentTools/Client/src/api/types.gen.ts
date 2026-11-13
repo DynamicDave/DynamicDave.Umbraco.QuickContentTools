@@ -23,6 +23,10 @@ export type GetDocumentIdErrors = {
      */
     401: unknown;
     /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;

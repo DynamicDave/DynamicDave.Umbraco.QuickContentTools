@@ -6,7 +6,14 @@ Adds quick entity actions to documents (the actions menu in the content tree and
 
     dotnet add package DynamicDave.Umbraco.QuickContentTools
 
-Supported Umbraco versions: **17.x and 18.x** (net10.0), tested on 17.0.0 and 18.2.1. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions, one package line per Umbraco major:
+
+| Umbraco | .NET | Package version | Tested |
+| --- | --- | --- | --- |
+| 19 | net11.0 | 19.x | 19.0.0 |
+| 17 and 18 | net10.0 | 18.0.x | 17.0.0 and 18.2.1 |
+
+The backoffice UI is available in English, Dutch, German, French and Danish.
 
 ## Configuration
 

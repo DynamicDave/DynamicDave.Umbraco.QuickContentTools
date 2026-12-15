@@ -4,11 +4,11 @@
     <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <!--
-      Umbraco version the TestSite runs on. Override with -p:TestSiteUmbracoVersion=19.0.0 (on dotnet build/run)
+      Umbraco version the TestSite runs on. Override with -p:TestSiteUmbracoVersion=19.1.0 (on dotnet build/run)
       to test another supported version. Use a separate database per major version: a database upgraded by a newer
       Umbraco major cannot be opened by an older one.
     -->
-    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">19.0.0-rc1</TestSiteUmbracoVersion>
+    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">19.0.0</TestSiteUmbracoVersion>
     <!--
       Default must match UmbracoAppLocalIcuVersion in TestSite.csproj. Defined here too because this file
       is imported before the main project's own PropertyGroup runs, so under CPM the PackageVersion below needs
@@ -23,7 +23,9 @@
     <!--
       Patched versions of Umbraco's own transitive dependencies go here, pinned (CentralPackageTransitivePinningEnabled)
       so the CI vulnerability check passes. Remove an entry as soon as Umbraco references the patched version itself.
-      None at the moment.
+        Microsoft.Bcl.Cryptography 10.0.2 via Umbraco.Cms.Api.Common > OpenIddict > Microsoft.IdentityModel.Tokens:
+          GHSA-jhxf-6qff-p2jg (high)
     -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>
